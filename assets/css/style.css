@@ -1,0 +1,293 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Righteous&display=swap');
+
+/* ------------------ GLOBAL ------------------ */
+body {
+    font-family: 'Outfit', sans-serif;
+    background-color: #F7F9FC; /* Gris azulado muy suave, mejor contraste */
+    color: #1e293b; /* Color texto pizarra oscuro (más legible que negro puro) */
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+    line-height: 1.6;
+}
+
+/* ------------------ HEADER (Encabezado) ------------------ */
+.app-header {
+    background: linear-gradient(135deg, #0f172a, #1e3a8a); /* Azul marino profundo */
+    color: white;
+    text-align: center;
+    padding: 24px 10px;
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: -0.5px; /* Tracking moderno */
+    border-bottom: 1px solid #1e293b;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    position: relative;
+    z-index: 20;
+}
+
+/* ------------------ NAVBAR (Navegación) ------------------ */
+.navigation {
+    background-color: #ffffff;
+    padding: 12px 0;
+    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    border-bottom: 1px solid #e2e8f0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(8px); /* Efecto vidrio sutil si el navegador lo soporta */
+    background-color: rgba(255, 255, 255, 0.95);
+}
+
+.nav-links {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.nav-link {
+    color: #475569; /* Gris medio */
+    font-weight: 500;
+    padding: 8px 16px;
+    border-radius: 6px;
+    text-decoration: none;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: pointer;
+    font-size: 0.95rem;
+}
+
+.nav-link:hover {
+    background-color: #eff6ff; /* Azul muy pálido */
+    color: #1e40af; /* Azul fuerte */
+}
+
+.nav-link.active {
+    background-color: #eff6ff;
+    color: #1e3a8a;
+    font-weight: 600;
+    box-shadow: 0 0 0 1px #bfdbfe; /* Borde sutil azul */
+}
+
+/* ------------------ CONTENEDORES (LA MEJORA PRINCIPAL) ------------------ */
+.page-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px; /* Separación entre tarjetas */
+    padding: 50px 20px;
+    max-width: 1300px;
+    margin: 0 auto;
+    animation: fadeIn 0.6s ease-out;
+}
+
+.content {
+    background-color: #ffffff;
+    
+    /* Bordes y Esquinas */
+    border-radius: 16px; /* Bordes más redondeados (Moderno) */
+    border: 1px solid #eaecf0; /* Borde gris muy sutil */
+    
+    /* Sombra Profesional (Doble capa) */
+    box-shadow: 
+        0 1px 3px rgba(16, 24, 40, 0.1), 
+        0 1px 2px rgba(16, 24, 40, 0.06);
+    
+    /* Espaciado Interno */
+    padding: 40px; 
+    
+    /* Comportamiento Flex */
+    flex: 1;
+    min-width: 380px;
+    max-width: 700px;
+    
+    /* Transición suave */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    position: relative;
+    overflow: hidden; /* Mantiene todo dentro de los bordes redondeados */
+}
+
+/* Efecto Hover en las tarjetas */
+.content:hover {
+    transform: translateY(-4px); /* Levantar ligeramente */
+    box-shadow: 
+        0 10px 15px -3px rgba(16, 24, 40, 0.1), 
+        0 4px 6px -2px rgba(16, 24, 40, 0.05); /* Sombra más profunda */
+    border-color: #dbeafe; /* Borde se vuelve ligeramente azul */
+}
+
+/* Barra decorativa superior en las tarjetas (Opcional, toque pro) */
+.content::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(90deg, #3fa9f5, #1e4d94);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.content:hover::before {
+    opacity: 1;
+}
+
+/* ------------------ TITULOS ------------------ */
+.title, .graph-title, .closing-title {
+    text-align: center;
+    color: #0f172a; /* Casi negro */
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-top: 0;
+    margin-bottom: 30px;
+    position: relative;
+    display: block; /* Ocupa todo el ancho */
+    padding-bottom: 15px;
+}
+
+/* Línea decorativa debajo del título */
+.title::after, .graph-title::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 3px;
+    background-color: #3fa9f5;
+    border-radius: 2px;
+}
+
+.welcome-title {
+    text-align: center;
+    color: #1e3a8a;
+    font-family: 'Righteous', sans-serif;
+    font-size: 3rem;
+    margin-bottom: 10px;
+    letter-spacing: 1px;
+}
+
+.welcome-subtitle {
+    text-align: center;
+    color: #64748b; /* Gris pizarra */
+    font-size: 1.2rem;
+    font-weight: 400;
+    max-width: 800px;
+    margin: 0 auto 50px auto;
+}
+
+/* ------------------ ELEMENTOS INTERNOS ------------------ */
+.intro-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    align-items: flex-start; /* Alinear arriba */
+}
+
+.intro-image {
+    width: 100%;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    border: 1px solid #e2e8f0;
+}
+
+.intro-list li {
+    margin-bottom: 12px;
+    padding-left: 30px;
+    position: relative;
+    list-style: none;
+    color: #334155;
+    font-size: 1.05rem;
+}
+
+.intro-list li::before {
+    content: "✓";
+    color: #2563eb; /* Azul brillante */
+    position: absolute;
+    left: 0;
+    font-weight: 800;
+    background-color: #eff6ff;
+    width: 20px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    font-size: 12px;
+    top: 3px;
+}
+
+/* ------------------ DROPDOWN (Menú) ------------------ */
+.dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+.dropdown-content {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #fff;
+    min-width: 240px;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    border: 1px solid #f1f5f9;
+    border-radius: 12px;
+    padding: 8px; /* Padding alrededor de los items */
+    z-index: 1000;
+    margin-top: 10px;
+}
+
+/* Flechita del menú */
+.dropdown-content::before {
+    content: "";
+    position: absolute;
+    top: -6px;
+    left: 50%;
+    margin-left: -6px;
+    border-width: 0 6px 6px;
+    border-style: solid;
+    border-color: transparent transparent #fff transparent;
+}
+
+.dropdown:hover .dropdown-content {
+    display: block;
+    animation: fadeIn 0.2s ease-out;
+}
+
+.dropdown-content .dropdown-item {
+    display: block;
+    padding: 10px 16px;
+    color: #475569;
+    text-decoration: none;
+    font-size: 0.95rem;
+    border-radius: 6px;
+    transition: background-color 0.2s;
+}
+
+.dropdown-content .dropdown-item:hover {
+    background-color: #f1f5f9;
+    color: #0f172a;
+    font-weight: 500;
+}
+
+/* ------------------ ANIMACIONES ------------------ */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .page-container {
+        padding: 20px;
+    }
+    .content {
+        padding: 20px;
+    }
+    .welcome-title {
+        font-size: 2rem;
+    }
+}
